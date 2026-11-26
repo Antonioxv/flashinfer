@@ -419,6 +419,11 @@ def _rank_grouped_mx(
     return tuple(out[:k])
 
 
+on_rank_cache_clear(
+    _rank_grouped_mx.cache_clear
+)  # the memo follows the dispatcher's rankings (a device's registered numbers)
+
+
 def ranked_mx(
     T: int,
     k: int,
